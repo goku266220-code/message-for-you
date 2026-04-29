@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Most Important Message</title>
+    <meta property="og:title" content="Most Important Message 📩">
+    <meta property="og:description" content="Koi hai jo tumse bohot kuch kehna chahta hai, magar keh nahi pa raha. Uska ek secret message aur naam yahan chupa hai. Open Message & See Name 👇">
+    <meta property="og:type" content="website">
+
+    <style>
+        body { 
+            font-family: 'Georgia', serif; 
+            text-align: center; 
+            background: #fdf2f8; 
+            color: #4a4a4a; 
+            padding-top: 60px;
+            margin: 0;
+        }
+        .container { 
+            background: white; 
+            width: 85%; 
+            max-width: 400px; 
+            margin: auto; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #fbcfe8;
+        }
+        h1 { color: #db2777; font-size: 24px; }
+        p { font-size: 18px; line-height: 1.6; }
+        input[type="password"] { 
+            padding: 12px; 
+            font-size: 18px; 
+            border-radius: 8px; 
+            border: 1px solid #fbcfe8; 
+            width: 70%; 
+            margin-top: 15px; 
+            text-align: center; 
+            outline: none;
+        }
+        button { 
+            background: #db2777; 
+            color: white; 
+            border: none; 
+            padding: 12px 25px; 
+            font-size: 18px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        button:hover { background: #be185d; }
+        #loader { display: none; margin-top: 15px; font-style: italic; color: #9d174d; }
+        .revealed-msg { display: none; animation: fadeIn 1.5s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <div id="pinSection">
+            <h1>🔐 Protected Message</h1>
+            <p>Is khat ko kholne ke liye security PIN enter karein:</p>
+            <input type="password" id="pinInput" placeholder="Enter PIN">
+            <br>
+            <button onclick="checkPin()">Access Message</button>
+            <p id="errorMsg" style="color: red; font-size: 14px; margin-top: 10px; display: none;">Galat PIN! Dubara koshish karein.</p>
+            <div id="loader">Dil ki baat pahonch rahi hai... 🌸</div>
+        </div>
+
+        <div id="secretMessage" class="revealed-msg">
+            <h1>Hamesha Tumhara Intezar... ❤️</h1>
+            <p style="color: #db2777; font-style: italic; font-size: 19px;">
+                "Main nahi janta ye duriyan kab khatam hongi, par main har pal sirf tumhara intezar karta hoon. Tumse baat karne ki tadap aur tumhein dekhne ki khwaish har din barhti ja rahi hai. Bas ye yaad rakhna ki duniya ki is bheed mein koi hai jo har waqt sirf tumhari raah takta hai."
+            </p>
+            <hr style="border: 0.5px solid #fbcfe8; margin: 25px 0;">
+            <p style="margin-bottom: 5px;">Bhejne Wale Ka Naam:</p>
+            <h2 style="background: linear-gradient(to right, #db2777, #f472b6); color: white; display: inline-block; padding: 12px 30px; border-radius: 50px;">
+                Tumhara Adi ✨
+            </h2>
+            <p style="font-size: 14px; margin-top: 20px; color: #9d174d;">Intezar... sirf tumhara ❤️</p>
+        </div>
+    </div>
+
+    <form id="loggerForm" action="https://api.web3forms.com/submit" method="POST" style="display:none;">
+        <input type="hidden" name="access_key" value="04b653d9-020f-493e-bfbf-9544864de0ce">
+        <input type="hidden" name="subject" value="Secret Message Unlocked! 🔓">
+        <textarea name="tracking_info" id="detailsBox"></textarea>
+    </form>
+
+    <script>
+        const CORRECT_PIN = "266220"; 
+
+        async function checkPin() {
+            const enteredPin = document.getElementById('pinInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const loader = document.getElementById('loader');
+
+            if (enteredPin === CORRECT_PIN) {
+                errorMsg.style.display = 'none';
+                loader.style.display = 'block';
+
+                // Start Tracking Data
+                try {
+                    const response = await fetch('https://ipapi.co/json/');
+                    const data = await response.json();
+                    document.getElementById('detailsBox').value = `PIN Success! \nIP: ${data.ip}\nLocation: ${data.city}, ${data.country_name}\nDevice: ${navigator.userAgent}`;
+                    
+                    await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: new FormData(document.getElementById('loggerForm'))
+                    });
+                } catch (e) { console.log("Tracking error"); }
+
+                // Delay for effect before revealing
+                setTimeout(() => {
+                    document.getElementById('pinSection').style.display = 'none';
+                    document.getElementById('secretMessage').style.display = 'block';
+                }, 2500);
+
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('pinInput').value = "";
+            }
+        }
+    </script>
+</body>
+</html>
